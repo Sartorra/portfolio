@@ -1,6 +1,6 @@
 {
   "name": "Braedan",
-  "email": "you@example.com",
+  "email": "braedan.dev@proton.me",
   "intro": "Self-taught Software Engineer",
   "about": [
     "I've been writing code since I was 13, starting with Visual Basic and Lua for fun, then learning C# and C++.",
@@ -10,6 +10,6 @@
   ],
   "skills": {
     "Languages": ["Lua", "C#", "C++", "Visual Basic", "JavaScript"],
-    "Tools and areas": ["Node.js", "Vue", "Astro", "Docker", "Self-hosting", "Roblox game development", "Web development", "AI coding agents"]
+    "Tools and areas": ["Node.js", "Vue", "Astro", "Docker", "Self-hosting", "ROBLOX Studio"]
   }
 }
