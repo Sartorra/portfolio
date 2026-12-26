@@ -1,4 +1,18 @@
 [
-  { "slug": "example-api", "title": "Example API", "description": "Placeholder: a small REST service.", "port": 3000, "repo": "https://github.com/your-username/example-api" },
-  { "slug": "example-app", "title": "Example App", "description": "Placeholder: a web app with a Dockerfile.", "port": 8080, "repo": "https://github.com/your-username/example-app" }
+  {
+    "slug": "sayodevicecm51reader",
+    "title": "Sayo Device Reader",
+    "description": "A Windows app that reads the analog key inputs and CPU usage of the SayoDevice CM51+, built by reverse engineering the HID packets sent between the keypad and its web driver.",
+    "type": "windows",
+    "language": "C#",
+    "repo": "https://github.com/Sartorra/SayoDeviceCM51Reader"
+  },
+  {
+    "slug": "scheduler",
+    "title": "Scheduler",
+    "description": "A scheduling app for Windows and Android, written in C++ with Slint, that encrypts event text on your device before syncing it through a server.",
+    "type": "windows",
+    "language": "C++",
+    "repo": "https://github.com/Sartorra/Scheduler"
+  }
 ]

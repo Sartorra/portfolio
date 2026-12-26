@@ -14,7 +14,7 @@ async function request(path) {
       ...(token && { Authorization: `Bearer ${token}` }),
     },
   });
-  if (response.status === 404 && path.endsWith('/portfolio.json')) return null;
+  if (response.status === 404 && (path.endsWith('/portfolio.json') || path.endsWith('/releases/latest'))) return null;
   if (!response.ok) throw new Error(`GitHub returned ${response.status} for ${path}`);
   return response.json();
 }

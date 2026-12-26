@@ -29,6 +29,20 @@ test('keeps only opted-in repos that build', async () => {
   assert.deepEqual(built, ['works', 'broken']);
 });
 
+test('a Windows app is listed without a build, with its latest release', async () => {
+  const projects = await collect('me', {
+    request: async (path) => {
+      if (path.startsWith('/users/')) return [repo('tool', { language: 'C#' })];
+      if (path.endsWith('/releases/latest')) return { html_url: 'https://example.com/release' };
+      return file({ title: 'T', description: 'D', type: 'windows' });
+    },
+    build: async () => assert.fail('should not build'),
+    log: () => {},
+  });
+  assert.equal(projects[0].download, 'https://example.com/release');
+  assert.equal(projects[0].language, 'C#');
+});
+
 test('an API failure stops the run', async () => {
   const request = async (path) => {
     if (path.startsWith('/users/')) return [repo('a')];

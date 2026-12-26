@@ -1,5 +1,7 @@
 ---
+import Base from '../layouts/Base.astro';
 import projects from '../data/projects.json';
+import homeServer from '../data/home-server.json';
 import profile from '../data/profile.json';
 import lua from 'devicon/icons/lua/lua-original.svg?url';
 import csharp from 'devicon/icons/csharp/csharp-original.svg?url';
@@ -12,25 +14,17 @@ import astro from 'devicon/icons/astro/astro-original.svg?url';
 import docker from 'devicon/icons/docker/docker-original.svg?url';
 import server from '../assets/server.svg?url';
 import robloxStudio from 'simple-icons/icons/robloxstudio.svg?url';
+const work = [...projects, homeServer];
 const icons: Record<string, string> = { 'Lua': lua, 'C#': csharp, 'C++': cplusplus, 'Visual Basic': visualbasic, 'JavaScript': javascript, 'Node.js': nodejs, 'Vue': vuejs, 'Astro': astro, 'Docker': docker, 'Self-hosting': server, 'ROBLOX Studio': robloxStudio };
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{`${profile.name} | Portfolio`}</title>
-  </head>
-  <body>
-    <header><nav aria-label="Main"><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></header>
-    <main>
+<Base title={`${profile.name} | Portfolio`} home>
       <h1>{profile.name}</h1>
       <p class="lede">{profile.intro}</p>
       <h2>About</h2>
       {profile.about.map((line) => <p>{line}</p>)}
       <h2 id="projects">Selected work</h2>
       <ol>
-        {projects.map((p, i) => (
+        {work.map((p, i) => (
           <li>
             <span class="num">{String(i + 1).padStart(2, '0')}</span>
             <div><h3><a href={`/projects/${p.slug}`}>{p.title}</a></h3><p>{p.description}</p></div>
@@ -39,25 +33,12 @@ const icons: Record<string, string> = { 'Lua': lua, 'C#': csharp, 'C++': cpluspl
       </ol>
       <h2>Tech stack</h2>
       <ul class="bubbles">{Object.values(profile.skills).flat().map((s) => <li>{icons[s] && <img class={['Astro', 'ROBLOX Studio'].includes(s) ? 'dark-logo' : undefined} src={icons[s]} alt="" width="20" height="20" />}{s}</li>)}</ul>
-    </main>
-    <footer id="contact">
-      <h2>Contact</h2>
-      <p>Contact me at <a href={`mailto:${profile.email}`}>{profile.email}</a></p>
-    </footer>
-  </body>
-</html>
+</Base>
 
 <style>
-  :root { color-scheme: light dark; background: light-dark(#faf7f0, #17140f); }
-  body { margin: 0 auto; max-width: 38rem; padding: 1.5rem; color: light-dark(#1f1b16, #ece6da); font: 1.125rem/1.7 Georgia, 'Times New Roman', serif; }
-  a { color: light-dark(#8a3b12, #e8a37a); text-underline-offset: 0.2em; }
-  nav { display: flex; gap: 1.5rem; }
-  header { display: flex; justify-content: flex-end; border-bottom: 1px solid light-dark(#1f1b16, #ece6da); padding-bottom: 0.75rem; }
-  h1 { font-size: clamp(2rem, 8vw, 3.25rem); line-height: 1.15; font-weight: 400; margin: 3rem 0 1.5rem; }
-  h2 { font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 4rem; }
   ol { list-style: none; padding: 0; }
   li { display: flex; gap: 1.5rem; border-top: 1px solid light-dark(#d8d0c2, #3a342b); padding-block: 0.5rem; }
-  .num { padding-top: 1.1rem; color: light-dark(#6b6255, #a89f90); }
+  .num { flex: none; padding-top: 1.1rem; color: light-dark(#6b6255, #a89f90); }
   h3 { margin-bottom: 0; font-weight: 400; font-size: 1.5rem; }
   h3 + p { margin-top: 0.25rem; }
   .bubbles { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0; }
@@ -68,6 +49,4 @@ const icons: Record<string, string> = { 'Lua': lua, 'C#': csharp, 'C++': cpluspl
   @media (prefers-color-scheme: dark) {
     .bubbles img.dark-logo { filter: invert(1) hue-rotate(180deg); }
   }
-  footer { border-top: 1px solid light-dark(#1f1b16, #ece6da); margin-top: 3rem; padding-block: 1.5rem; }
-  footer h2 { margin-top: 0; }
 </style>

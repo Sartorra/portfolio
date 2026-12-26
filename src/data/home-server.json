@@ -1,0 +1,5 @@
+{
+  "slug": "home-server",
+  "title": "Home server",
+  "description": "A NixOS machine at home that runs my applications in Docker containers behind an nginx reverse proxy."
+}

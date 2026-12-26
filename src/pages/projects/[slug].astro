@@ -1,24 +1,43 @@
 ---
 import Base from '../../layouts/Base.astro';
-import NavBar from '../../components/NavBar.astro';
+import profile from '../../data/profile.json';
 import projects from '../../data/projects.json';
+import { existsSync } from 'node:fs';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
+// A demo is optional: add public/demos/<slug>.gif to show one.
+const demo = `/demos/${project.slug}.gif`;
+const hasDemo = existsSync(`public${demo}`);
+// Phones get <slug>.mobile.gif instead, when there is one.
+const small = `/demos/${project.slug}.mobile.gif`;
+const hasSmall = existsSync(`public${small}`);
 ---
-<Base title={project.title}>
-  <NavBar />
-  <main class="wrap">
-    <p><a href="/#projects">Back to projects</a></p>
-    <h1>{project.title}</h1>
-    <p>{project.description}</p>
-    <p><a href={project.repo}>Source code</a></p>
-    <button class="button" disabled>Launch demo (backend not built yet)</button>
-  </main>
+<Base title={`${project.title} | ${profile.name}`}>
+  <p class="back"><a href="/#projects">Back to projects</a></p>
+  <h1>{project.title}</h1>
+  <p>{project.description}</p>
+  {project.language && <p class="muted">Built with {project.language}</p>}
+  {hasDemo && (
+    <picture>
+      {hasSmall && <source media="(max-width: 40rem)" srcset={small} />}
+      <img src={demo} alt={`${project.title} demo`} />
+    </picture>
+  )}
+  <p class="links">
+    <a href={project.repo}>Source code</a>
+    {project.type === 'windows'
+      ? project.download && <a href={project.download}>Download for Windows</a>
+      : <span class="muted">Live demo coming soon</span>}
+  </p>
 </Base>
 
 <style>
-  main { padding-block: 2rem 4rem; }
+  .back { margin-top: 2rem; }
+  h1 { margin-top: 2rem; }
+  .muted { color: light-dark(#6b6255, #a89f90); }
+  img { display: block; width: 100%; margin-top: 2rem; border: 1px solid light-dark(#d8d0c2, #3a342b); box-sizing: border-box; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
 </style>

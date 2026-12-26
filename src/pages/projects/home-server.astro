@@ -1,0 +1,28 @@
+---
+// Written by hand: this is not a repo, so `npm run collect` leaves it alone.
+import Base from '../../layouts/Base.astro';
+import profile from '../../data/profile.json';
+import server from '../../data/home-server.json';
+---
+<Base title={`${server.title} | ${profile.name}`}>
+  <p class="back"><a href="/#projects">Back to projects</a></p>
+  <h1>{server.title}</h1>
+  <p>{server.description}</p>
+  <h2>How it fits together</h2>
+  <p class="flow">Request → nginx → Docker container</p>
+  <h2>Why NixOS</h2>
+  <p>The setup is defined in configuration files, so if I move to a stronger or weaker machine I can deploy it again easily.</p>
+  <h2>What runs on it</h2>
+  <ul>
+    <li><a href="/projects/scheduler">Scheduler</a>: the sync server for my scheduling app.</li>
+    <li>nginx: the reverse proxy in front of the containers.</li>
+    <li>Docker: runs each application in its own container.</li>
+    <li>SSH: how I manage the machine remotely.</li>
+  </ul>
+</Base>
+
+<style>
+  .back { margin-top: 2rem; }
+  h1 { margin-top: 2rem; }
+  .flow { border: 1px solid light-dark(#d8d0c2, #3a342b); padding: 0.75rem 1rem; text-align: center; }
+</style>
