@@ -1,0 +1,28 @@
+---
+interface Props {
+  id?: string;
+  title?: string;
+  tone?: 'plain' | 'tint' | 'band';
+  large?: boolean;
+}
+
+const { id, title, tone = 'plain', large = false } = Astro.props;
+---
+<section id={id} class:list={[tone, { large }]}>
+  <div class="wrap">
+    {title && <h2>{title}</h2>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  section { padding-block: 4rem; }
+  .large { padding-block: clamp(3rem, 10vw, 7rem); }
+  .tint { background: var(--tint); }
+  .band { background: var(--band); color: #fff; }
+  /* Slotted content belongs to the parent's style scope, hence :global. */
+  .band :global(a:not(.button)) { color: #fff; }
+  .band :global(.button) { background: #fff; color: #163a9e; }
+  .band :global(.button:hover) { background: #e3e9fb; }
+  .band :global(:focus-visible) { outline-color: #fff; }
+</style>

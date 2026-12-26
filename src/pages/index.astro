@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import NavBar from '../components/NavBar.astro';
+import Section from '../components/Section.astro';
+import ProjectList from '../components/ProjectList.vue';
+import projects from '../data/projects.json';
+import profile from '../data/profile.json';
+---
+<Base title={`${profile.name} | Portfolio`}>
+  <NavBar />
+  <main>
+    <Section tone="band" large>
+      <h1>{profile.name}</h1>
+      <p class="lede">{profile.intro}</p>
+      <a class="button" href="#projects">View projects</a>
+    </Section>
+    <Section id="about" title="About">
+      <div class="about">{profile.about.map((line) => <p>{line}</p>)}</div>
+    </Section>
+    <Section id="projects" title="Projects">
+      <ProjectList client:visible projects={projects} />
+    </Section>
+    <Section title="Skills" tone="tint">
+      {Object.entries(profile.skills).map(([group, items]) => (
+        <Fragment>
+          <h3>{group}</h3>
+          <ul class="skills">{items.map((s) => <li>{s}</li>)}</ul>
+        </Fragment>
+      ))}
+    </Section>
+    <Section id="contact" title="Get in touch" tone="band">
+      <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
+    </Section>
+  </main>
+  <footer class="bar"><div class="wrap">© {new Date().getFullYear()} {profile.name}</div></footer>
+</Base>
+
+<style>
+  .bar { background: var(--bar); color: #fff; }
+  h1 { max-width: 16ch; }
+  .lede { max-width: 34rem; margin: 0 0 2rem; font-size: 1.25rem; }
+  .about { max-width: 40rem; }
+  .skills { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+  .skills li { background: var(--surface); border-radius: var(--radius); padding: 0.5rem 1rem; font-weight: 600; }
+  .email { font-size: 1.5rem; }
+  .bar :focus-visible { outline-color: #fff; }
+  footer { padding-block: 1.5rem; }
+</style>

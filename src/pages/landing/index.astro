@@ -1,0 +1,27 @@
+---
+const versions = [
+  ['editorial', 'Editorial', 'Quiet reading column with a numbered project index.'],
+  ['terminal', 'Terminal', 'A console that visitors type or tap commands into.'],
+  ['bento', 'Bento grid', 'Colourful dashboard of unequal tiles.'],
+  ['split', 'Split showcase', 'Fixed identity panel beside full-height projects.'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Landing page versions</title>
+  </head>
+  <body>
+    <h1>Landing page versions</h1>
+    <ul>
+      {versions.map(([slug, name, note]) => <li><a href={`/landing/${slug}`}>{name}</a>: {note}</li>)}
+    </ul>
+  </body>
+</html>
+
+<style is:global>
+  body { font: 1.1rem/1.6 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 1.5rem; color-scheme: light dark; }
+  li { margin-block: 0.75rem; }
+</style>

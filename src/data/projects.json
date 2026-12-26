@@ -1,0 +1,4 @@
+[
+  { "slug": "example-api", "title": "Example API", "description": "Placeholder: a small REST service.", "port": 3000, "repo": "https://github.com/your-username/example-api" },
+  { "slug": "example-app", "title": "Example App", "description": "Placeholder: a web app with a Dockerfile.", "port": 8080, "repo": "https://github.com/your-username/example-app" }
+]
