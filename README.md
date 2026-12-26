@@ -23,4 +23,17 @@ replacing the placeholders. It needs Docker running, and building executes each
 listed repo's Dockerfile.
 
 The daily workflow uploads the list as an artifact. Publishing images and
-deploying the site are not set up yet.
+automatic deployment are not set up yet.
+
+## Deploy
+
+The site is static, so nginx only serves the built files.
+
+    npm ci
+    npm test
+    npm run build
+    rm -r dist/landing    # old design drafts, not for publishing
+    scp -r dist/. user@server:/var/www/portfolio/
+
+`/var/www/portfolio` must exist and be writable by that user. Copying does not
+delete files left over from an earlier deploy.
